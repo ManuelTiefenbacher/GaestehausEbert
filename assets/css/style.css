@@ -529,6 +529,119 @@ p {
   border-radius: 999px;
 }
 
+/* Location Walking Map inside #haus */
+.location-map-block {
+  margin-top: 3.5rem;
+  padding-top: 2.75rem;
+  border-top: 1px solid var(--border);
+}
+
+.location-map-header {
+  display: grid;
+  grid-template-columns: 0.9fr 1.3fr;
+  gap: 1.5rem 2rem;
+  align-items: center;
+  margin-bottom: 1.25rem;
+}
+
+.location-map-header h3 {
+  margin-bottom: 0.3rem;
+}
+
+.location-map-header p {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 0.94rem;
+}
+
+.walking-routes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.route-card {
+  text-align: left;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 0.95rem 1.1rem;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-family: var(--font-sans);
+  box-shadow: var(--shadow-sm);
+  transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition), background-color var(--transition);
+}
+
+.route-card:hover {
+  transform: translateY(-1px);
+  border-color: var(--forest);
+}
+
+.route-card.is-active {
+  border-color: var(--forest);
+  background: #f5f8f6;
+  box-shadow: 0 8px 20px rgba(30, 58, 47, 0.1);
+}
+
+.route-badge {
+  align-self: flex-start;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #fff;
+  background: var(--wood);
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  margin-bottom: 0.15rem;
+}
+
+.route-card.is-active .route-badge {
+  background: var(--forest);
+}
+
+.route-card strong {
+  font-size: 0.98rem;
+  color: var(--forest-dark);
+}
+
+.route-dist {
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+.map-frame {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-md);
+  background: var(--bg-alt);
+}
+
+.walking-map {
+  width: 100%;
+  height: 380px;
+  z-index: 1;
+}
+
+.custom-map-pin {
+  background: var(--forest);
+  color: #fff;
+  border: 2.5px solid #fff;
+  border-radius: 999px;
+  padding: 0.2rem 0.55rem;
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.custom-map-pin.is-dest {
+  background: var(--wood);
+}
+
 /* Apartments */
 .apartments-grid {
   display: grid;
@@ -1050,7 +1163,8 @@ p {
 
   .apartments-grid,
   .split-section,
-  .booking-grid {
+  .booking-grid,
+  .location-map-header {
     grid-template-columns: 1fr;
   }
 
@@ -1119,8 +1233,13 @@ p {
   }
 
   .highlights-grid,
-  .info-grid {
+  .info-grid,
+  .walking-routes {
     grid-template-columns: 1fr;
+  }
+
+  .walking-map {
+    height: 300px;
   }
 
   .gallery-grid {

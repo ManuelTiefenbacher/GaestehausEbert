@@ -148,4 +148,106 @@ document.addEventListener("DOMContentLoaded", () => {
     if (e.key === "ArrowLeft") showNext(-1);
     if (e.key === "ArrowRight") showNext(1);
   });
+
+  // 6. Interactive walking map (Leaflet + OpenStreetMap)
+  const mapEl = document.getElementById("walking-map");
+  if (mapEl && typeof L !== "undefined") {
+    const coords = {
+      home: [47.362517, 10.192153],
+      post: [47.35902, 10.190253],
+      kanzelwand: [47.35584, 10.184858],
+    };
+
+    const routePost = [
+      [47.362533, 10.192019], [47.362292, 10.191956], [47.362114, 10.191947],
+      [47.361996, 10.191956], [47.36182, 10.191914], [47.361475, 10.191806],
+      [47.361287, 10.191783], [47.361146, 10.191637], [47.361029, 10.191496],
+      [47.360869, 10.191226], [47.360642, 10.190787], [47.360535, 10.190601],
+      [47.360426, 10.19041], [47.360276, 10.190191], [47.360201, 10.190135],
+      [47.360113, 10.190084], [47.359995, 10.190058], [47.359948, 10.190086],
+      [47.359893, 10.190211], [47.359743, 10.190196], [47.35955, 10.190206],
+      [47.359411, 10.190212], [47.35929, 10.190198], [47.359142, 10.190146],
+      [47.35911, 10.190245], [47.359043, 10.190191],
+    ];
+
+    const routeKanzelwand = [
+      [47.362533, 10.192019], [47.362292, 10.191956], [47.362114, 10.191947],
+      [47.361996, 10.191956], [47.36182, 10.191914], [47.361475, 10.191806],
+      [47.361287, 10.191783], [47.361146, 10.191637], [47.361029, 10.191496],
+      [47.360869, 10.191226], [47.360642, 10.190787], [47.360535, 10.190601],
+      [47.360426, 10.19041], [47.360276, 10.190191], [47.360201, 10.190135],
+      [47.360113, 10.190084], [47.359995, 10.190058], [47.359948, 10.190086],
+      [47.359893, 10.190211], [47.359743, 10.190196], [47.35955, 10.190206],
+      [47.359411, 10.190212], [47.35929, 10.190198], [47.359142, 10.190146],
+      [47.359146, 10.189987], [47.358903, 10.189745], [47.358807, 10.189759],
+      [47.358759, 10.189653], [47.358661, 10.189426], [47.358486, 10.189033],
+      [47.35833, 10.188677], [47.358146, 10.18823], [47.35804, 10.18796],
+      [47.357975, 10.187415], [47.357863, 10.187191], [47.357722, 10.186882],
+      [47.357625, 10.186357], [47.357439, 10.18643], [47.357273, 10.186105],
+      [47.357312, 10.1858], [47.357183, 10.185633], [47.356859, 10.185221],
+      [47.356357, 10.184578], [47.356051, 10.184857], [47.355895, 10.184996],
+    ];
+
+    const map = L.map("walking-map", {
+      scrollWheelZoom: false,
+    }).setView([47.3595, 10.189], 15);
+
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 19,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+    }).addTo(map);
+
+    const makePin = (label, isDest = false) =>
+      L.divIcon({
+        className: "",
+        html: `<div class="custom-map-pin${isDest ? " is-dest" : ""}">${label}</div>`,
+        iconSize: [0, 0],
+        iconAnchor: [55, 14],
+      });
+
+    L.marker(coords.home, { icon: makePin("Gästehaus Ebert") })
+      .addTo(map)
+      .bindPopup("<strong>Gästehaus Ebert</strong><br>Fellhornweg 9, 6991 Riezlern");
+
+    L.marker(coords.post, { icon: makePin("Riezlern Post (6 Min.)", true) })
+      .addTo(map)
+      .bindPopup("<strong>Bushaltestelle Riezlern Post</strong><br>ca. 6 Min. zu Fuß (460 m)");
+
+    L.marker(coords.kanzelwand, { icon: makePin("Kanzelwandbahn (15 Min.)", true) })
+      .addTo(map)
+      .bindPopup("<strong>Kanzelwandbahn Talstation</strong><br>ca. 15 Min. zu Fuß (1,1 km)");
+
+    const linePost = L.polyline(routePost, {
+      color: "#1e3a2f",
+      weight: 5,
+      opacity: 0.9,
+    }).addTo(map);
+
+    const lineKanzelwand = L.polyline(routeKanzelwand, {
+      color: "#b36a3e",
+      weight: 4,
+      opacity: 0.45,
+      dashArray: "7 7",
+    }).addTo(map);
+
+    map.fitBounds(lineKanzelwand.getBounds(), { padding: [40, 40] });
+
+    const routeCards = document.querySelectorAll(".route-card");
+    routeCards.forEach((card) => {
+      card.addEventListener("click", () => {
+        const target = card.dataset.route;
+        routeCards.forEach((c) => c.classList.toggle("is-active", c === card));
+
+        if (target === "post") {
+          linePost.setStyle({ weight: 5, opacity: 0.95, dashArray: null });
+          lineKanzelwand.setStyle({ weight: 3, opacity: 0.35, dashArray: "7 7" });
+          map.fitBounds(linePost.getBounds(), { padding: [55, 55] });
+        } else {
+          lineKanzelwand.setStyle({ weight: 5, opacity: 0.95, dashArray: null });
+          linePost.setStyle({ weight: 3, opacity: 0.4, dashArray: "7 7" });
+          map.fitBounds(lineKanzelwand.getBounds(), { padding: [45, 45] });
+        }
+      });
+    });
+  }
 });

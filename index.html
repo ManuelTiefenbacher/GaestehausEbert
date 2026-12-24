@@ -12,6 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
@@ -156,6 +157,32 @@
             <li>Babybett auf Wunsch</li>
             <li>Nichtraucherhaus</li>
           </ul>
+        </div>
+      </div>
+
+      <!-- Umgebungskarte & Gehzeiten -->
+      <div class="container location-map-block">
+        <div class="location-map-header">
+          <div>
+            <h3>Alles Wichtige schnell zu Fuß erreichbar</h3>
+            <p>Klicken Sie auf ein Ziel, um den Fußweg auf der Karte hervorzuheben.</p>
+          </div>
+          <div class="walking-routes" role="group" aria-label="Fußwege ab Gästehaus Ebert">
+            <button type="button" class="route-card is-active" data-route="post">
+              <span class="route-badge">ca. 6 Min. zu Fuß</span>
+              <strong>Bushaltestelle Riezlern Post</strong>
+              <span class="route-dist">460 m · Walserbus Linie 1</span>
+            </button>
+            <button type="button" class="route-card" data-route="kanzelwand">
+              <span class="route-badge">ca. 15 Min. zu Fuß</span>
+              <strong>Kanzelwandbahn Talstation</strong>
+              <span class="route-dist">1,1 km · Einstieg ins Skigebiet &amp; Wanderparadies</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="map-frame">
+          <div id="walking-map" class="walking-map" aria-label="Umgebungskarte Gästehaus Ebert mit Fußwegen zu Riezlern Post und Kanzelwandbahn Talstation"></div>
         </div>
       </div>
     </section>
@@ -473,6 +500,7 @@
     <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Nächstes Bild">&#10095;</button>
   </div>
 
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script src="assets/js/main.js"></script>
 </body>
 </html>
