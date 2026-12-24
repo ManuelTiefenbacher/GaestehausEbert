@@ -216,20 +216,20 @@
             <!-- Straßennetz (Walserstraße, Westeggweg, Fellhornweg) -->
             <g fill="none" stroke-linecap="round" stroke-linejoin="round">
               <!-- Walserstraße Hauptachse (Oberstdorf <-> Riezlern <-> Hirschegg/Mittelberg) -->
-              <path d="M 0,418 L 210,364 L 299,292 L 405,274 L 551,232 L 725,188 L 900,145" stroke="#d8cfc0" stroke-width="19" opacity="0.45"/>
-              <path d="M 0,418 L 210,364 L 299,292 L 405,274 L 551,232 L 725,188 L 900,145" stroke="#ffffff" stroke-width="15"/>
+              <path d="M 0,404 L 270,337 L 337,279 L 416,265 L 526,232 L 710,182 L 900,132" stroke="#d8cfc0" stroke-width="18" opacity="0.45"/>
+              <path d="M 0,404 L 270,337 L 337,279 L 416,265 L 526,232 L 710,182 L 900,132" stroke="#ffffff" stroke-width="14"/>
               <!-- Westeggweg / Fellhornweg -->
-              <path d="M 551,232 L 544,195 L 551,181 L 590,166 L 646,144 L 667,104 L 676,72" stroke="#ffffff" stroke-width="10"/>
-              <path d="M 646,144 L 710,129" stroke="#ffffff" stroke-width="8"/>
+              <path d="M 526,232 L 521,202 L 526,191 L 555,179 L 597,162 L 612,130 L 620,102" stroke="#ffffff" stroke-width="9"/>
+              <path d="M 597,162 L 655,148" stroke="#ffffff" stroke-width="7"/>
             </g>
 
             <!-- Straßennamen -->
-            <text x="588" y="152" transform="rotate(-19 588 152)" class="map-street-label">Westeggweg</text>
-            <text x="681" y="114" transform="rotate(-70 681 114)" class="map-street-label">Fellhornweg</text>
-            <text x="348" y="298" transform="rotate(-11 348 298)" class="map-street-label">Walserstraße (Riezlern)</text>
+            <text x="548" y="168" transform="rotate(-20 548 168)" class="map-street-label">Westeggweg</text>
+            <text x="625" y="138" transform="rotate(-70 625 138)" class="map-street-label">Fellhornweg</text>
+            <text x="368" y="294" transform="rotate(-11 368 294)" class="map-street-label">Walserstraße (Riezlern)</text>
 
             <!-- Bus-Fahrtrichtungen Linie 1 entlang der Walserstraße -->
-            <g transform="translate(882, 148)">
+            <g transform="translate(882, 134)">
               <rect x="-176" y="-15" width="176" height="28" rx="14" fill="#1e3a2f" opacity="0.92"/>
               <text x="-88" y="3" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="700">Linie 1 → Oberstdorf</text>
             </g>
@@ -241,25 +241,25 @@
 
             <!-- Fußweg zur Kanzelwandbahn (ca. 15 Min.) -->
             <polyline id="svg-route-kanzelwand" class="svg-route is-dimmed" fill="none" stroke="#b36a3e" stroke-width="3.5"
-              points="671.3,86.4 666.6,104.0 657.3,130.7 646.2,144.4 590.4,165.5 551.2,180.8 544.3,194.5 552.2,211.2 551.2,232.4 515.9,244.3 451.8,262.2 404.7,274.3 354.2,281.7 299.4,291.7 282.8,306.4 224.7,323.7 182.5,344.7 210.0,364.0"/>
+              points="615.7,115.6 612.1,129.5 605.2,150.8 596.9,161.8 555.1,178.6 525.8,190.8 520.6,201.7 526.5,215.0 525.8,231.9 499.3,241.4 451.3,255.7 416.1,265.3 378.2,271.2 337.2,279.2 324.8,290.9 281.4,304.7 249.7,321.4 270.3,336.8"/>
 
             <!-- Fußweg zu Riezlern Post (ca. 6 Min.) -->
             <polyline id="svg-route-post" class="svg-route is-highlighted" fill="none" stroke="#1e3a2f" stroke-width="5"
-              points="671.3,86.4 666.6,104.0 657.3,130.7 646.2,144.4 590.4,165.5 551.2,180.8 544.3,194.5 552.2,211.2 551.2,232.4"/>
+              points="615.7,115.6 612.1,129.5 605.2,150.8 596.9,161.8 555.1,178.6 525.8,190.8 520.6,201.7 526.5,215.0 525.8,231.9"/>
 
             <!-- Zeit-Labels entlang der Wege -->
-            <g id="badge-post" class="map-time-pill" transform="translate(612, 184)">
+            <g id="badge-post" class="map-time-pill" transform="translate(596, 196)">
               <rect x="-44" y="-13" width="88" height="26" rx="13" fill="#1e3a2f"/>
               <text x="0" y="4" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="700">6 Min. · 460 m</text>
             </g>
 
-            <g id="badge-kanzelwand" class="map-time-pill is-dimmed" transform="translate(362, 250)">
+            <g id="badge-kanzelwand" class="map-time-pill is-dimmed" transform="translate(382, 244)">
               <rect x="-48" y="-13" width="96" height="26" rx="13" fill="#b36a3e"/>
               <text x="0" y="4" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="700">15 Min. · 1,1 km</text>
             </g>
 
             <!-- Marker: Gästehaus Ebert -->
-            <g transform="translate(671, 86)" filter="url(#pinShadow)">
+            <g transform="translate(616, 116)" filter="url(#pinShadow)">
               <circle r="10" fill="#1e3a2f" stroke="#ffffff" stroke-width="3"/>
               <g transform="translate(-148, -17)">
                 <rect width="134" height="34" rx="17" fill="#1e3a2f"/>
@@ -268,7 +268,7 @@
             </g>
 
             <!-- Marker: Bushaltestelle Riezlern Post (Linie 1) -->
-            <g transform="translate(551, 232)" filter="url(#pinShadow)">
+            <g transform="translate(526, 232)" filter="url(#pinShadow)">
               <circle r="9" fill="#b36a3e" stroke="#ffffff" stroke-width="3"/>
               <g transform="translate(14, -20)">
                 <rect width="178" height="40" rx="14" fill="#ffffff" stroke="#d8cfc0" stroke-width="1.2"/>
@@ -278,7 +278,7 @@
             </g>
 
             <!-- Marker: Kanzelwandbahn Talstation -->
-            <g transform="translate(210, 364)" filter="url(#pinShadow)">
+            <g transform="translate(270, 337)" filter="url(#pinShadow)">
               <circle r="9" fill="#b36a3e" stroke="#ffffff" stroke-width="3"/>
               <g transform="translate(14, -17)">
                 <rect width="184" height="34" rx="17" fill="#ffffff" stroke="#d8cfc0" stroke-width="1.2"/>
