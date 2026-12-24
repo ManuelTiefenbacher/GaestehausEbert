@@ -12,7 +12,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
@@ -181,8 +180,114 @@
           </div>
         </div>
 
-        <div class="map-frame">
-          <div id="walking-map" class="walking-map" aria-label="Umgebungskarte Gästehaus Ebert mit Fußwegen zu Riezlern Post und Kanzelwandbahn Talstation"></div>
+        <div class="map-frame map-illustrated">
+          <svg viewBox="0 0 900 440" class="illustrated-map" role="img" aria-label="Gezeichnete Umgebungskarte: Gästehaus Ebert am Fellhornweg 9, ca. 6 Minuten zu Fuß zur Bushaltestelle Riezlern Post und ca. 15 Minuten zur Kanzelwandbahn Talstation">
+            <defs>
+              <linearGradient id="mapBg" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#f6f2ea"/>
+                <stop offset="100%" stop-color="#ebe4d6"/>
+              </linearGradient>
+              <filter id="pinShadow" x="-20%" y="-20%" width="140%" height="140%">
+                <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#152921" flood-opacity="0.18"/>
+              </filter>
+            </defs>
+
+            <!-- Hintergrund & alpine Höhenlinien -->
+            <rect width="900" height="440" fill="url(#mapBg)"/>
+            <path d="M520,0 C600,85 710,120 900,140 L900,0 Z" fill="#e5decb" opacity="0.7"/>
+            <path d="M610,0 C680,65 770,95 900,110" fill="none" stroke="#d9d0bc" stroke-width="1.5" stroke-dasharray="4 4"/>
+            <path d="M440,0 C530,115 670,155 900,180" fill="none" stroke="#dfd6c3" stroke-width="1.5"/>
+            <path d="M0,320 C140,295 250,350 380,440 L0,440 Z" fill="#e3dccb" opacity="0.6"/>
+            <path d="M0,260 C160,245 310,320 450,440" fill="none" stroke="#dfd6c3" stroke-width="1.5"/>
+
+            <!-- Dezente Bäume / Hanglage -->
+            <g fill="#7a9483" opacity="0.55">
+              <polygon points="825,46 815,66 835,66"/>
+              <polygon points="845,62 837,79 853,79"/>
+              <polygon points="805,82 797,98 813,98"/>
+              <polygon points="680,32 672,49 688,49"/>
+              <polygon points="655,58 648,73 662,73"/>
+              <polygon points="65,285 56,304 74,304"/>
+              <polygon points="85,305 78,320 92,320"/>
+              <polygon points="295,380 287,397 303,397"/>
+              <polygon points="315,392 308,406 322,406"/>
+            </g>
+
+            <!-- Straßennetz (Walserstraße, Westeggweg, Fellhornweg) -->
+            <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <!-- Walserstraße Hauptachse -->
+              <path d="M 0,418 L 130,385 L 249,299 L 390,278 L 585,228 L 760,185 L 900,152" stroke="#ffffff" stroke-width="16"/>
+              <path d="M 0,418 L 130,385 L 249,299 L 390,278 L 585,228 L 760,185 L 900,152" stroke="#d8cfc0" stroke-width="18" opacity="0.45"/>
+              <!-- Westeggweg / Fellhornweg -->
+              <path d="M 585,228 L 575,183 L 585,166 L 637,148 L 711,123 L 738,74 L 748,46" stroke="#ffffff" stroke-width="11"/>
+              <path d="M 711,123 L 780,108" stroke="#ffffff" stroke-width="8"/>
+            </g>
+
+            <!-- Straßennamen -->
+            <text x="645" y="133" transform="rotate(-19 645 133)" class="map-street-label">Westeggweg</text>
+            <text x="752" y="92" transform="rotate(-70 752 92)" class="map-street-label">Fellhornweg</text>
+            <text x="370" y="299" transform="rotate(-11 370 299)" class="map-street-label">Walserstraße (Riezlern Zentrum)</text>
+
+            <!-- Fußweg zur Kanzelwandbahn (ca. 15 Min.) -->
+            <polyline id="svg-route-kanzelwand" class="svg-route is-dimmed"
+              points="744.4,53.3 738.1,74.3 725.8,106.2 711.0,122.7 636.7,147.9 584.7,166.2 575.5,182.6 586.0,202.5 584.7,227.8 537.6,242.0 452.4,263.5 389.7,278.0 322.5,286.8 249.6,298.7 227.6,316.3 150.4,337.0 94.2,362.1 130.7,385.3"/>
+
+            <!-- Fußweg zu Riezlern Post (ca. 6 Min.) -->
+            <polyline id="svg-route-post" class="svg-route is-highlighted"
+              points="744.4,53.3 738.1,74.3 725.8,106.2 711.0,122.7 636.7,147.9 584.7,166.2 575.5,182.6 586.0,202.5 584.7,227.8"/>
+
+            <!-- Zeit-Labels entlang der Wege -->
+            <g id="badge-post" class="map-time-pill" transform="translate(650, 168)">
+              <rect x="-42" y="-14" width="84" height="26" rx="13" fill="#1e3a2f"/>
+              <text x="0" y="3" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">6 Min. · 460 m</text>
+            </g>
+
+            <g id="badge-kanzelwand" class="map-time-pill is-dimmed" transform="translate(345, 250)">
+              <rect x="-48" y="-14" width="96" height="26" rx="13" fill="#b36a3e"/>
+              <text x="0" y="3" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">15 Min. · 1,1 km</text>
+            </g>
+
+            <!-- Marker: Gästehaus Ebert -->
+            <g transform="translate(744, 53)" filter="url(#pinShadow)">
+              <circle r="10" fill="#1e3a2f" stroke="#ffffff" stroke-width="3"/>
+              <g transform="translate(-145, -18)">
+                <rect width="132" height="34" rx="17" fill="#1e3a2f"/>
+                <text x="66" y="21" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="700">Gästehaus Ebert</text>
+              </g>
+            </g>
+
+            <!-- Marker: Bushaltestelle Riezlern Post -->
+            <g transform="translate(585, 228)" filter="url(#pinShadow)">
+              <circle r="9" fill="#b36a3e" stroke="#ffffff" stroke-width="3"/>
+              <g transform="translate(14, -17)">
+                <rect width="152" height="34" rx="17" fill="#ffffff" stroke="#d8cfc0" stroke-width="1.2"/>
+                <text x="76" y="21" text-anchor="middle" fill="#152921" font-size="12" font-weight="700">Riezlern Post (Bus)</text>
+              </g>
+            </g>
+
+            <!-- Marker: Kanzelwandbahn Talstation -->
+            <g transform="translate(131, 385)" filter="url(#pinShadow)">
+              <circle r="9" fill="#b36a3e" stroke="#ffffff" stroke-width="3"/>
+              <g transform="translate(14, -17)">
+                <rect width="184" height="34" rx="17" fill="#ffffff" stroke="#d8cfc0" stroke-width="1.2"/>
+                <text x="92" y="21" text-anchor="middle" fill="#152921" font-size="12" font-weight="700">Kanzelwandbahn Talstation</text>
+              </g>
+            </g>
+
+            <!-- Kompassrose -->
+            <g transform="translate(48, 52)" opacity="0.65">
+              <circle r="18" fill="#ffffff" stroke="#cfc6b5" stroke-width="1.2"/>
+              <polygon points="0,-11 4,3 0,0 -4,3" fill="#1e3a2f"/>
+              <text x="0" y="13" text-anchor="middle" fill="#5a615d" font-size="9" font-weight="700">N</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="map-actions-bar">
+          <a href="https://maps.google.com/?q=47.362517,10.192153" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+            Auf Google Maps anzeigen
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
         </div>
       </div>
     </section>
@@ -500,7 +605,6 @@
     <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Nächstes Bild">&#10095;</button>
   </div>
 
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script src="assets/js/main.js"></script>
 </body>
 </html>
