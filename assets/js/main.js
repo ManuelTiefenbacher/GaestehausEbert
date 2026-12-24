@@ -180,15 +180,17 @@ document.addEventListener("DOMContentLoaded", () => {
   const formStatus = document.getElementById("form-status");
   const aptSelect = document.getElementById("inq-apt");
 
-  // Pre-select apartment when clicking "Anfragen" on an apartment card
+  const isEn = document.documentElement.lang.toLowerCase().startsWith("en");
+
+  // Pre-select apartment when clicking "Anfragen" / "Inquire" on an apartment card
   document.querySelectorAll(".apt-card").forEach((card) => {
     const title = card.querySelector("h3")?.textContent || "";
-    const btn = card.querySelector('.apt-actions a[href="#kontakt"]');
+    const btn = card.querySelector('.apt-actions a[href="#kontakt"], .apt-actions a[href="#contact"]');
     if (btn && aptSelect) {
       btn.addEventListener("click", () => {
-        if (title.includes("Appartement 1")) {
+        if (title.includes("1")) {
           aptSelect.selectedIndex = 0;
-        } else if (title.includes("Appartement 2")) {
+        } else if (title.includes("2")) {
           aptSelect.selectedIndex = 1;
         }
       });
@@ -198,30 +200,48 @@ document.addEventListener("DOMContentLoaded", () => {
   function buildInquiryText() {
     const apt = document.getElementById("inq-apt")?.value || "";
     const guests = document.getElementById("inq-guests")?.value || "";
-    const checkin = document.getElementById("inq-checkin")?.value || "noch offen";
-    const checkout = document.getElementById("inq-checkout")?.value || "noch offen";
+    const checkin = document.getElementById("inq-checkin")?.value || (isEn ? "flexible" : "noch offen");
+    const checkout = document.getElementById("inq-checkout")?.value || (isEn ? "flexible" : "noch offen");
     const name = document.getElementById("inq-name")?.value.trim() || "";
     const email = document.getElementById("inq-email")?.value.trim() || "";
     const msg = document.getElementById("inq-message")?.value.trim() || "";
 
-    const body = [
-      "Guten Tag Familie Tiefenbacher,",
-      "",
-      "ich möchte gerne unverbindlich anfragen:",
-      `- Wohnung: ${apt}`,
-      `- Personen: ${guests}`,
-      `- Anreise: ${checkin}`,
-      `- Abreise: ${checkout}`,
-      `- Name: ${name}`,
-      `- E-Mail: ${email}`,
-      msg ? `\nNachricht:\n${msg}` : "",
-      "",
-      "Vielen Dank und freundliche Grüße",
-      name,
-    ].join("\n");
+    const body = isEn
+      ? [
+          "Dear Tiefenbacher family,",
+          "",
+          "I would like to make a non-binding inquiry:",
+          `- Apartment: ${apt}`,
+          `- Guests: ${guests}`,
+          `- Check-in: ${checkin}`,
+          `- Check-out: ${checkout}`,
+          `- Name: ${name}`,
+          `- E-Mail: ${email}`,
+          msg ? `\nMessage:\n${msg}` : "",
+          "",
+          "Thank you and best regards,",
+          name,
+        ].join("\n")
+      : [
+          "Guten Tag Familie Tiefenbacher,",
+          "",
+          "ich möchte gerne unverbindlich anfragen:",
+          `- Wohnung: ${apt}`,
+          `- Personen: ${guests}`,
+          `- Anreise: ${checkin}`,
+          `- Abreise: ${checkout}`,
+          `- Name: ${name}`,
+          `- E-Mail: ${email}`,
+          msg ? `\nNachricht:\n${msg}` : "",
+          "",
+          "Vielen Dank und freundliche Grüße",
+          name,
+        ].join("\n");
 
     return {
-      subject: `Buchungsanfrage Gästehaus Ebert (${apt})`,
+      subject: isEn
+        ? `Booking Inquiry Gästehaus Ebert (${apt})`
+        : `Buchungsanfrage Gästehaus Ebert (${apt})`,
       body,
     };
   }
@@ -233,7 +253,9 @@ document.addEventListener("DOMContentLoaded", () => {
       const mailto = `mailto:martina.tiefenbacher@aon.at?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       window.location.href = mailto;
       if (formStatus) {
-        formStatus.textContent = "Ihr E-Mail-Programm wurde mit der Anfrage geöffnet.";
+        formStatus.textContent = isEn
+          ? "Your email client has been opened with the inquiry."
+          : "Ihr E-Mail-Programm wurde mit der Anfrage geöffnet.";
       }
     });
   }
@@ -244,11 +266,15 @@ document.addEventListener("DOMContentLoaded", () => {
       try {
         await navigator.clipboard.writeText(body);
         if (formStatus) {
-          formStatus.textContent = "Anfragetext in die Zwischenablage kopiert (für E-Mail oder WhatsApp).";
+          formStatus.textContent = isEn
+            ? "Inquiry text copied to clipboard (for email or WhatsApp)."
+            : "Anfragetext in die Zwischenablage kopiert (für E-Mail oder WhatsApp).";
         }
       } catch {
         if (formStatus) {
-          formStatus.textContent = "Kopieren nicht möglich – bitte nutzen Sie 'Anfrage per E-Mail senden'.";
+          formStatus.textContent = isEn
+            ? "Could not copy – please use 'Send inquiry via email'."
+            : "Kopieren nicht möglich – bitte nutzen Sie 'Anfrage per E-Mail senden'.";
         }
       }
     });
