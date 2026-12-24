@@ -1349,6 +1349,34 @@ p {
   font-weight: 600;
 }
 
+/* Floating permanent booking button */
+.floating-book-btn {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--wood);
+  color: #fff;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-decoration: none;
+  padding: 0.85rem 1.45rem;
+  border-radius: 999px;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 12px 28px rgba(21, 41, 33, 0.28);
+  transition: transform var(--transition), background-color var(--transition), box-shadow var(--transition);
+}
+
+.floating-book-btn:hover {
+  background: var(--wood-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 16px 34px rgba(21, 41, 33, 0.34);
+}
+
 /* Lightbox */
 .lightbox {
   position: fixed;
@@ -1513,6 +1541,17 @@ p {
 
   .walking-map {
     height: 300px;
+  }
+
+  .floating-book-btn {
+    right: 1rem;
+    bottom: 1rem;
+    padding: 0.72rem 1.2rem;
+    font-size: 0.88rem;
+  }
+
+  .site-footer {
+    padding-bottom: 4.5rem;
   }
 
   .gallery-grid {
