@@ -173,4 +173,84 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     });
   }
+
+  // 7. Inquiry form -> mailto & clipboard helper
+  const inquiryForm = document.getElementById("inquiry-form");
+  const copyBtn = document.getElementById("copy-inquiry");
+  const formStatus = document.getElementById("form-status");
+  const aptSelect = document.getElementById("inq-apt");
+
+  // Pre-select apartment when clicking "Anfragen" on an apartment card
+  document.querySelectorAll(".apt-card").forEach((card) => {
+    const title = card.querySelector("h3")?.textContent || "";
+    const btn = card.querySelector('.apt-actions a[href="#kontakt"]');
+    if (btn && aptSelect) {
+      btn.addEventListener("click", () => {
+        if (title.includes("Appartement 1")) {
+          aptSelect.selectedIndex = 0;
+        } else if (title.includes("Appartement 2")) {
+          aptSelect.selectedIndex = 1;
+        }
+      });
+    }
+  });
+
+  function buildInquiryText() {
+    const apt = document.getElementById("inq-apt")?.value || "";
+    const guests = document.getElementById("inq-guests")?.value || "";
+    const checkin = document.getElementById("inq-checkin")?.value || "noch offen";
+    const checkout = document.getElementById("inq-checkout")?.value || "noch offen";
+    const name = document.getElementById("inq-name")?.value.trim() || "";
+    const email = document.getElementById("inq-email")?.value.trim() || "";
+    const msg = document.getElementById("inq-message")?.value.trim() || "";
+
+    const body = [
+      "Guten Tag Familie Tiefenbacher,",
+      "",
+      "ich möchte gerne unverbindlich anfragen:",
+      `- Wohnung: ${apt}`,
+      `- Personen: ${guests}`,
+      `- Anreise: ${checkin}`,
+      `- Abreise: ${checkout}`,
+      `- Name: ${name}`,
+      `- E-Mail: ${email}`,
+      msg ? `\nNachricht:\n${msg}` : "",
+      "",
+      "Vielen Dank und freundliche Grüße",
+      name,
+    ].join("\n");
+
+    return {
+      subject: `Buchungsanfrage Gästehaus Ebert (${apt})`,
+      body,
+    };
+  }
+
+  if (inquiryForm) {
+    inquiryForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const { subject, body } = buildInquiryText();
+      const mailto = `mailto:martina.tiefenbacher@aon.at?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      window.location.href = mailto;
+      if (formStatus) {
+        formStatus.textContent = "Ihr E-Mail-Programm wurde mit der Anfrage geöffnet.";
+      }
+    });
+  }
+
+  if (copyBtn) {
+    copyBtn.addEventListener("click", async () => {
+      const { body } = buildInquiryText();
+      try {
+        await navigator.clipboard.writeText(body);
+        if (formStatus) {
+          formStatus.textContent = "Anfragetext in die Zwischenablage kopiert (für E-Mail oder WhatsApp).";
+        }
+      } catch {
+        if (formStatus) {
+          formStatus.textContent = "Kopieren nicht möglich – bitte nutzen Sie 'Anfrage per E-Mail senden'.";
+        }
+      }
+    });
+  }
 });
