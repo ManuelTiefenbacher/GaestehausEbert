@@ -279,4 +279,35 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
   }
+
+  // 8. Header scroll state & subtle scroll-reveal animations
+  const header = document.querySelector(".site-header");
+  if (header) {
+    const onScroll = () => {
+      header.classList.toggle("is-scrolled", window.scrollY > 24);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  }
+
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const revealTargets = document.querySelectorAll(
+    ".highlight-item, .apt-card, .tip-card, .info-card, .testimonial-card, .pricing-note-box, .location-map-block"
+  );
+
+  if (!prefersReducedMotion && "IntersectionObserver" in window && revealTargets.length) {
+    revealTargets.forEach((el) => el.classList.add("reveal"));
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -24px 0px" }
+    );
+    revealTargets.forEach((el) => observer.observe(el));
+  }
 });
