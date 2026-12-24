@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <rect width="64" height="64" rx="14" fill="#1e3a2f"/>
-  <!-- Charakteristische Tafelberg-Silhouette des Hohen Ifen (von Riezlern aus gesehen) -->
-  <path d="M6 50 L16 33 L21 31 L27 20 L48 24 L52 34 L58 50 Z" fill="#faf8f5"/>
-  <!-- Markante Felswand / Alpenglühen-Kante am Ifen-Plateau -->
-  <path d="M27 20 L48 24 L45 31 L24 27 Z" fill="#e4b79a"/>
+  <!-- Hoher Ifen aus Sicht von Riezlern: links nach rechts ansteigendes Plateau, steiler Abbruch rechts -->
+  <path d="M5 50 L14 38 L17 28 L43 21 L45 31 L59 35 L59 50 Z" fill="#faf8f5"/>
+  <!-- Leuchtende Felswand (Alpenglühen) unter dem Plateau -->
+  <path d="M17 28 L43 21 L45 28 L18 34 Z" fill="#e4b79a"/>
   <!-- Vordere Waldkuppe -->
-  <path d="M6 50 L19 41 L36 44 L58 50 Z" fill="#2b4f41"/>
+  <path d="M5 50 L22 42 L42 44 L59 50 Z" fill="#2b4f41"/>
 </svg>
