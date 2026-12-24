@@ -1,9 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#1e3a2f"/>
-  <!-- Hoher Ifen aus Sicht von Riezlern: links nach rechts ansteigendes Plateau, steiler Abbruch rechts -->
-  <path d="M5 50 L14 38 L17 28 L43 21 L45 31 L59 35 L59 50 Z" fill="#faf8f5"/>
-  <!-- Leuchtende Felswand (Alpenglühen) unter dem Plateau -->
-  <path d="M17 28 L43 21 L45 28 L18 34 Z" fill="#e4b79a"/>
-  <!-- Vordere Waldkuppe -->
-  <path d="M5 50 L22 42 L42 44 L59 50 Z" fill="#2b4f41"/>
+  <rect width="64" height="64" rx="15" fill="#1e3a2f"/>
+  <!-- Dezente Füllung der Ifen-Silhouette -->
+  <path d="M5 49 L14 39 L17.5 29 L43.5 21.5 L46 31.5 L59 35.5 L59 49 Z" fill="#faf8f5" fill-opacity="0.14"/>
+  <!-- Filigrane Hauptkontur Hoher Ifen (Ansicht Riezlern) -->
+  <path d="M5 49 L14 39 L17.5 29 L43.5 21.5 L46 31.5 L59 35.5" fill="none" stroke="#faf8f5" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Feine Alpenglühen-Felswand unter dem Plateau -->
+  <path d="M18.5 33.5 L44.5 26" fill="none" stroke="#e4b79a" stroke-width="1.8" stroke-linecap="round"/>
+  <!-- Zarte untere Hanglinie -->
+  <path d="M9 49 L25 41.5 L43 44 L56 49" fill="none" stroke="#faf8f5" stroke-opacity="0.4" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
