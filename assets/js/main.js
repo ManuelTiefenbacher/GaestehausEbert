@@ -310,4 +310,68 @@ document.addEventListener("DOMContentLoaded", () => {
     );
     revealTargets.forEach((el) => observer.observe(el));
   }
+
+  // 9. Embedded Deskline Booking Modal (direct on site)
+  const bookingModal = document.getElementById("booking-modal");
+  const bookingClose = document.getElementById("booking-modal-close");
+  const bookingLoading = document.getElementById("booking-loading");
+  const bookingTriggers = document.querySelectorAll("[data-open-booking]");
+  let desklineLoaded = false;
+
+  function loadDesklineWidget() {
+    if (desklineLoaded) return;
+    desklineLoaded = true;
+
+    window.dw = window.dw || function () {
+      (window.dw.q = window.dw.q || []).push(arguments);
+    };
+
+    window.dw("settings", "01b742e7-fd6d-48d0-9636-4140efe0cf53", {
+      target: "deskline-widget-target",
+      lang: isEn ? "en" : "de",
+      profileOverrides: [
+        "general.navigation.visible=false",
+        'accommodation.list.views.default="card"',
+      ],
+      context: {
+        targetRoute: ["/unterkuenfte/KWT/5c23d1c8-87db-4026-9a46-07270117e75a/gaestehaus-ebert"],
+      },
+      allowScrollOnApplicationStart: false,
+    });
+
+    const script = document.createElement("script");
+    script.src = "https://resc.deskline.net/DW5/start/KLEINWALS/01b742e7-fd6d-48d0-9636-4140efe0cf53/index.js";
+    script.async = true;
+    script.onload = () => {
+      if (bookingLoading) bookingLoading.hidden = true;
+    };
+    document.head.appendChild(script);
+  }
+
+  function openBookingModal(e) {
+    if (!bookingModal) return;
+    e.preventDefault();
+    bookingModal.hidden = false;
+    document.body.style.overflow = "hidden";
+    loadDesklineWidget();
+  }
+
+  function closeBookingModal() {
+    if (!bookingModal) return;
+    bookingModal.hidden = true;
+    document.body.style.overflow = "";
+  }
+
+  bookingTriggers.forEach((btn) => btn.addEventListener("click", openBookingModal));
+  if (bookingClose) bookingClose.addEventListener("click", closeBookingModal);
+  if (bookingModal) {
+    bookingModal.addEventListener("click", (e) => {
+      if (e.target === bookingModal) closeBookingModal();
+    });
+  }
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && bookingModal && !bookingModal.hidden) {
+      closeBookingModal();
+    }
+  });
 });
